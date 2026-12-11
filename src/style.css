@@ -7,3 +7,6 @@ button,input,textarea,select{font:inherit}button{border:0;border-radius:14px;pad
 @media(max-width:560px){.shell{padding:18px 12px}.panel{padding:18px}.split{grid-template-columns:1fr}.players{grid-template-columns:1fr 1fr}.roomcode{font-size:29px}.top h1{font-size:22px}}
 
 .markBtn,.chosenMark{padding:7px 10px;font-size:11px;box-shadow:none}.markBtn{background:#33415f}.chosenMark{background:#16634b}
+.question-source{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.question-source button{margin:0}.source-button{background:#24324f;box-shadow:none}.source-active{background:linear-gradient(120deg,#8b5cf6,#5b7cfa)}.random-question{width:100%;margin:0 0 10px}.startbox textarea,.answerbox textarea{resize:vertical;min-height:54px}.answerbox textarea{display:block}
+@media(max-width:560px){.question-source{grid-template-columns:1fr 1fr}.answerrow{gap:10px;align-items:center}.answerrow>span{min-width:0;overflow-wrap:anywhere}}
+.judgment-actions{display:flex;gap:8px;flex-wrap:wrap}
