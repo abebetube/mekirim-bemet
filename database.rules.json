@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists()",
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms').child($room).child('hostUid').val() === auth.uid)",
+            ".read": "auth != null"
+          }
+        },
+        "game": {
+          ".write": "auth != null && root.child('rooms').child($room).child('hostUid').val() === auth.uid",
+          ".read": "auth != null"
+        },
+        "answers": {
+          "$round": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($room).child('hostUid').val() === auth.uid)"
+            }
+          }
+        },
+        "status": { ".write": "auth != null && root.child('rooms').child($room).child('hostUid').val() === auth.uid" },
+        "mode": { ".write": "auth != null && root.child('rooms').child($room).child('hostUid').val() === auth.uid" }
+      }
+    }
+  }
+}
