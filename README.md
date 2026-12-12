@@ -35,7 +35,7 @@ npm run test:rules
 ## פרסום ב-GitHub Pages
 ה־workflow שב־`.github/workflows/deploy.yml` מתקין תלויות עם `npm ci`, בונה עם `npm run build` ומפרסם את `dist` ל־GitHub Pages בכל push לענף `main`. אפשר גם להפעיל אותו ידנית דרך Actions.
 
-כדי להפעיל פרסום, יש להגדיר פעם אחת במאגר **Settings > Pages > Build and deployment > Source** את האפשרות **GitHub Actions**. לאחר מכן כתובת האתר תהיה `https://abebetube.github.io/mekirim-bemet/`.
+ה־workflow מנסה להפעיל את GitHub Pages ולהגדיר את מקור הפרסום ל־Actions. אם ההפעלה נחסמת, מנהל המאגר צריך להגדיר **Settings > Pages > Build and deployment > Source** ל־**GitHub Actions**. לאחר פרסום מוצלח, כתובת האתר תהיה `https://abebetube.github.io/mekirim-bemet/`.
 
 האתר ציבורי. המשתתפים אינם צריכים חשבון או התחברות לשירות כלשהו; כדי לשחק הם בוחרים כינוי ומזינים את קוד החדר. האפליקציה יוצרת זהות Firebase אנונימית אוטומטית ברקע, ללא הרשמה או פרטי התחברות מצד המשתתפים. יש לוודא ש־Anonymous מופעל ב־Firebase Authentication ושהדומיין `abebetube.github.io` מורשה שם. הפרסום ל־GitHub Pages אינו משנה את פרויקט Firebase או את הנתונים בו.
 
