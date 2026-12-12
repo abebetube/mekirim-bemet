@@ -8,5 +8,6 @@ button,input,textarea,select{font:inherit}button{border:0;border-radius:14px;pad
 
 .markBtn,.chosenMark{padding:7px 10px;font-size:11px;box-shadow:none}.markBtn{background:#33415f}.chosenMark{background:#16634b}
 .question-source{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.question-source button{margin:0}.source-button{background:#24324f;box-shadow:none}.source-active{background:linear-gradient(120deg,#8b5cf6,#5b7cfa)}.random-question{width:100%;margin:0 0 10px}.startbox textarea,.answerbox textarea{resize:vertical;min-height:54px}.answerbox textarea{display:block}
+.player-questioner{border-color:#a78bfa}.turn-next{color:#d9d3ff}.round-score{margin-top:12px}.round-score-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #354361}.round-score-row b{margin-right:auto}.points-earned{color:#86efac}.points-zero{color:#9eacc8}.round-score .success{margin:12px 0 0}
 @media(max-width:560px){.question-source{grid-template-columns:1fr 1fr}.answerrow{gap:10px;align-items:center}.answerrow>span{min-width:0;overflow-wrap:anywhere}}
 .judgment-actions{display:flex;gap:8px;flex-wrap:wrap}

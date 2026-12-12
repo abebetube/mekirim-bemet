@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   computeScores,
+  computeRoundScores,
   createRoomCode,
   selectQuestionerUid
 } from "../src/gameLogic.js";
@@ -43,4 +44,22 @@ test("scores derive from the latest judgment at ten or zero points", () => {
   );
 
   assert.deepEqual(scores, { host: 0, correct: 20, wrong: 0 });
+});
+
+test("round scores show ten points only for submitted answers judged correct", () => {
+  const roundScores = computeRoundScores(
+    { host: {}, correct: {}, wrong: {}, missing: {} },
+    { correct: { text: "answer" }, wrong: { text: "wrong" } },
+    {
+      correct: { isCorrect: true },
+      wrong: { isCorrect: false }
+    }
+  );
+
+  assert.deepEqual(roundScores, {
+    host: 0,
+    correct: 10,
+    wrong: 0,
+    missing: 0
+  });
 });

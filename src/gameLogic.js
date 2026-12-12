@@ -30,3 +30,12 @@ export function computeScores(members, answersByRound, judgmentsByRound) {
 
   return scores;
 }
+
+export function computeRoundScores(members, roundAnswers, roundJudgments) {
+  return Object.fromEntries(
+    Object.keys(members || {}).map(uid => [
+      uid,
+      roundAnswers?.[uid] && roundJudgments?.[uid]?.isCorrect === true ? 10 : 0
+    ])
+  );
+}

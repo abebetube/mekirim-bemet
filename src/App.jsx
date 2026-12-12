@@ -4,7 +4,12 @@ import {
   get, onValue, push, ref, remove, set, update
 } from "firebase/database";
 import { auth, db, ensureAnonymousUser } from "./firebase";
-import { computeScores, createRoomCode, selectQuestionerUid } from "./gameLogic";
+import {
+  computeRoundScores,
+  computeScores,
+  createRoomCode,
+  selectQuestionerUid
+} from "./gameLogic";
 import { questionBank, questionCategories } from "./questions";
 
 const clean = value => String(value || "").trim().slice(0, 24);
@@ -100,6 +105,15 @@ export default function App() {
   const myAnswer = answersByRound[currentRoundId]?.[user?.uid];
   const currentAnswers = answersByRound[currentRoundId] || {};
   const currentJudgments = judgmentsByRound[currentRoundId] || {};
+  const currentRoundScores = useMemo(
+    () => computeRoundScores(room?.members, currentAnswers, currentJudgments),
+    [room?.members, currentAnswers, currentJudgments]
+  );
+  const nextQuestionerUid = useMemo(() => {
+    if (!metadata?.mode || !room?.members) return null;
+    const roundNumber = Object.keys(rounds).length + 1;
+    return selectQuestionerUid(metadata.mode, room.members, roundNumber, metadata.ownerUid);
+  }, [metadata, room?.members, rounds]);
 
   useEffect(() => {
     if (!roomId || !user || !room?.rounds) return;
@@ -368,9 +382,12 @@ export default function App() {
     <section className="panel">
       <div className="roomhead"><div><div className="eyebrow">קוד החדר</div><div className="roomcode">{roomId}</div></div><button className="ghost" onClick={() => navigator.clipboard?.writeText(roomId)}>העתקת קוד</button></div>
       <div className="statusline"><span className="pill">{metadata.mode === "host" ? "מנחה מרכזי" : "שואל מתחלף"}</span><span>{players.length} משתתפים</span></div>
-      <h2>מי בחדר?</h2><div className="players">{players.map(player => <div className="player" key={player.id}><span className="avatar">{player.name.slice(0, 1)}</span><span>{player.name}{player.id === metadata.ownerUid ? " · מארח" : ""}</span><b>{player.score}</b></div>)}</div>
+      <h2>מי בחדר?</h2><div className="players">{players.map(player => <div className={`player${current.questionerUid === player.id ? " player-questioner" : ""}`} key={player.id}><span className="avatar">{player.name.slice(0, 1)}</span><span>{player.name}{player.id === metadata.ownerUid ? " · מארח" : ""}{current.questionerUid === player.id ? " · שואל" : ""}</span><b>{player.score}</b></div>)}</div>
       {current.phase === "lobby" || current.phase === "scored" ? <>
         {isHost ? <div className="subpanel startbox"><h2>{current.phase === "lobby" ? "מתחילים לשחק" : "מוכנים לסיבוב הבא?"}</h2>
+          {metadata.mode === "rotating" && room.members?.[nextQuestionerUid] && (
+            <p className="turn-next">השואל בסיבוב הבא: <b>{room.members[nextQuestionerUid].name}</b></p>
+          )}
           <div className="question-source" role="group" aria-label="סוג השאלה">
             <button type="button" className={questionSource === "bank" ? "source-active" : "source-button"} onClick={() => setQuestionSource("bank")}>מאגר שאלות</button>
             <button type="button" className={questionSource === "custom" ? "source-active" : "source-button"} onClick={() => setQuestionSource("custom")}>שאלה משלי</button>
@@ -428,7 +445,18 @@ export default function App() {
             <button disabled={Object.keys(currentAnswers).some(uid => !currentJudgments[uid])} onClick={finishRound}>סיום סיבוב והצגת ניקוד</button>
           </>}
         </div>}
-        {current.phase === "scored" && <p className="success">הניקוד עודכן: 10 נקודות לתשובה נכונה, 0 לשגויה.</p>}
+        {current.phase === "scored" && <div className="subpanel round-score">
+          <h3>ניקוד הסיבוב</h3>
+          {players.map(player => (
+            <div className="round-score-row" key={player.id}>
+              <span>{player.name}{player.id === current.questionerUid ? " · השואל" : ""}</span>
+              <b className={currentRoundScores[player.id] ? "points-earned" : "points-zero"}>
+                {currentRoundScores[player.id] ? "+10" : "+0"}
+              </b>
+            </div>
+          ))}
+          <p className="success">הניקוד הכללי עודכן בהתאם לתשובות הסיבוב.</p>
+        </div>}
       </>}
       <button className="ghost leave" onClick={leaveRoom}>יציאה מהחדר</button>
     </section>}
